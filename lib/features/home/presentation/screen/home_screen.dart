@@ -18,7 +18,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   @override
   void initState() {
     WidgetsBinding.instance.addObserver(this);
-    _incrementCounter();
+    // _incrementCounter();
     super.initState();
   }
 
@@ -77,7 +77,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     });
 
     if (state == AppLifecycleState.resumed) {
-      _incrementCounter();
+      // _incrementCounter();
     }
     super.didChangeAppLifecycleState(state);
   }

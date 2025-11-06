@@ -28,6 +28,10 @@ class DocumentQueue {
     _documents.add(doc);
   }
 
+  void addAllDocuments(List<Document> docs) {
+    _documents.addAll(docs);
+  }
+
   void removeDocument(String id) {
     _documents.removeWhere((doc) => doc.id == id);
   }
