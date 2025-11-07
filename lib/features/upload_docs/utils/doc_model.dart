@@ -1,59 +1,37 @@
-import 'package:image_picker/image_picker.dart';
+import 'dart:convert';
 
-class Doc {
+enum DocumentStatus { pending, uploading, uploaded, failed }
+
+class Document {
   final String id;
   final String status;
-  final XFile file;
+  final String filePath;
 
-  Doc({required this.id, required this.status, required this.file});
-}
+  Document({required this.id, required this.status, required this.filePath});
 
-class DocQueue {
-  static final List<Doc> _docs = [];
-
-  static clearAll() {
-    _docs.clear();
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'status': status,
+      'filePath': filePath,
+    };
   }
 
-  static int pendingCount() {
-    return _docs.where((doc) => doc.status == 'pending').length;
+  factory Document.fromMap(Map<String, dynamic> map) {
+    return Document(
+      id: map['id'],
+      status: map['status'],
+      filePath: map['filePath'],
+    );
   }
 
-  static int uploadedCount() {
-    return _docs.where((doc) => doc.status == 'successed').length;
-  }
+  factory Document.fromJson(String jsonString) {
+    final Map<String, dynamic> json = jsonDecode(jsonString);
 
-  static addDoc(Doc doc) {
-    _docs.add(doc);
+    return Document(
+      id: json['id'],
+      status: json['status'],
+      filePath: json['filePath'],
+    );
   }
-
-  static addAllDocs(List<Doc> docs) {
-    _docs.addAll(docs);
-  }
-
-  static void removeDoc(String id) {
-    _docs.removeWhere((doc) => doc.id == id);
-  }
-
-  static Doc? getNextPendingDoc() {
-    try {
-      return _docs.firstWhere(
-          (doc) => doc.status == 'pending' || doc.status == 'failed');
-    } catch (e) {
-      return null;
-    }
-  }
-
-  static void updateStatus(String id, String status) {
-    for (var doc in _docs) {
-      if (doc.id == id) {
-        final updatedDoc = Doc(id: doc.id, status: status, file: doc.file);
-        final index = _docs.indexOf(doc);
-        _docs[index] = updatedDoc;
-        break;
-      }
-    }
-  }
-
-  static List<Doc> get doc => _docs;
 }
