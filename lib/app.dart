@@ -3,8 +3,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_sample/features/home/presentation/screen/home_screen.dart';
 
-import 'common/utils/app_log.dart';
-
 class App extends StatefulWidget {
   const App({super.key});
 
@@ -23,14 +21,6 @@ class _AppState extends State<App> with WidgetsBindingObserver {
 
   @override
   void initState() {
-    // WidgetsBinding.instance.addObserver(this);
-    AppLog.d('Intiti statat');
     super.initState();
   }
-
-  // @override
-  // void didChangeAppLifecycleState(AppLifecycleState state) {
-  //   AppLog.d('AppLifecycleState changed: $state');
-  //   super.didChangeAppLifecycleState(state);
-  // }
 }
