@@ -1,7 +1,5 @@
-// ignore_for_file: avoid_print
-
 import 'package:flutter/material.dart';
-import 'package:flutter_sample/features/home/presentation/screen/home_screen.dart';
+import 'features/upload/presentation/upload_screen.dart';
 
 class App extends StatefulWidget {
   const App({super.key});
@@ -13,9 +11,13 @@ class App extends StatefulWidget {
 class _AppState extends State<App> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: HomeScreen(),
+      theme: ThemeData(
+        primarySwatch: Colors.blue,
+        useMaterial3: true,
+      ),
+      home: const UploadScreen(),
     );
   }
 
